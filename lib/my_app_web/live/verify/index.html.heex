@@ -1,0 +1,24 @@
+<div>
+    Email: <input type="email" name="email" phx-keyup="verify-email" value={@email} />
+    <%= case @email_exist do %>
+         <% true -> %>
+            ✅
+         <% false -> %>
+            ❌
+     <% end %>
+</div>
+<div>
+    Password: <input type="password" name="password" phx-keyup="verify-password" />
+    <%= case @password_exist do %>
+         <% true -> %>
+            ✅
+         <% false -> %>
+            ❌
+     <% end %>
+</div>
+
+<div>
+    <%= if @password_exist == true do %>
+        <a href="/chat"><button>Sign In</button></a>
+     <% end %>
+</div>
